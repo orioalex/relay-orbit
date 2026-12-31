@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay Orbit — Duo Memory Challenge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="header">
+  <div class="wordmark"><span class="orbit-icon" aria-hidden="true">◈</span><span>RELAY <strong>ORBIT</strong></span></div>
+  <span class="tag">CO-OP • 30 SECONDS</span>
+</header>
+<section id="landing" class="landing">
+  <div class="hero-copy">
+    <h1>Think together.<br><em>Strike together.</em></h1>
+    <p>Memorize two signals, wait for the pulse, then hit the right pads in perfect sync. Twelve quick rounds. One shared score.</p>
+    <div class="modes" aria-label="Game mode">
+      <button id="duo" class="mode selected" aria-pressed="true"><strong>02 / DUO</strong><small>Two players, one keyboard</small></button>
+      <button id="solo" class="mode" aria-pressed="false"><strong>01 / SOLO</strong><small>Two hands, self challenge</small></button>
+    </div>
+    <button class="primary" id="start">Launch session <span aria-hidden="true">↗</span></button>
+    <small class="muted">No audio, no login, no online connection.</small>
+  </div>
+  <div class="hero-graphic" aria-hidden="true">
+    <div class="ring ring1"></div><div class="ring ring2"></div><div class="ring ring3"></div>
+    <div class="signal left-signal">A</div><div class="signal right-signal">L</div>
+    <div class="planet">SYNC<span>+150</span></div>
+    <div class="signal-note">120 MS<br>PERFECT LINK</div>
+  </div>
+</section>
+<section id="arena" class="arena" hidden aria-label="Game">
+  <div class="dashboard">
+    <div><span class="stat-label">SESSION SCORE</span><strong id="score">0</strong></div>
+    <div class="round-info"><span class="stat-label">ROUND</span><strong><span id="round">1</span> / 12</strong></div>
+    <div><span class="stat-label">LINK STREAK</span><strong id="streak">0</strong></div>
+  </div>
+  <div class="stage">
+    <div class="phase-line"><div class="phase-label" id="phase" role="status" aria-live="polite">MEMORIZE</div><div class="timebar"><div id="timefill"></div></div></div>
+    <div class="signal-field">
+      <div class="player">
+        <h2><span>P1</span> Alpha</h2>
+        <div class="pads" id="left-pads"><button class="pad" data-side="left" data-lane="0">A<span>01</span></button><button class="pad" data-side="left" data-lane="1">S<span>02</span></button><button class="pad" data-side="left" data-lane="2">D<span>03</span></button></div>
+        <div class="player-result" id="left-result">Watch the signal</div>
+      </div>
+      <div class="bridge"><div class="bridge-line"></div><div class="orb" id="orb">◈</div><div class="bridge-line"></div></div>
+      <div class="player right-player">
+        <h2><span>P2</span> Beta</h2>
+        <div class="pads" id="right-pads"><button class="pad" data-side="right" data-lane="0">J<span>01</span></button><button class="pad" data-side="right" data-lane="1">K<span>02</span></button><button class="pad" data-side="right" data-lane="2">L<span>03</span></button></div>
+        <div class="player-result" id="right-result">Watch the signal</div>
+      </div>
+    </div>
+    <div class="stage-message" id="stage-message">Remember your illuminated pad. Don't press until GO.</div>
+  </div>
+  <div class="round-progress" id="progress" aria-label="Round progress"></div>
+  <div class="arena-footer"><button id="abort" class="text-button">← End session</button><span>Both correct + within 120ms = perfect link</span></div>
+</section>
+<section id="results" class="results" hidden>
+  <span class="result-kicker">SESSION COMPLETE</span>
+  <h1 id="rank">Orbit linked.</h1>
+  <div class="result-score" id="final-score">0</div>
+  <span class="muted" id="record"></span>
+  <div class="result-grid">
+    <div><span>Accuracy</span><strong id="accuracy">0%</strong></div>
+    <div><span>Best sync</span><strong id="sync">—</strong></div>
+    <div><span>Paired hits</span><strong id="paired">0/12</strong></div>
+  </div>
+  <section id="booth-board" hidden aria-label="Booth leaderboard"><h2>Booth leaderboard</h2><ol id="booth-scores"></ol><small>Anonymous scores for this kiosk session only.</small></section>
+  <div class="actions"><button class="primary" id="again">Play again ↗</button><button class="secondary" id="home">Change mode</button></div>
+</section>
+<footer>Original event prototype <span>Keyboard or touch • Local play</span></footer>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
